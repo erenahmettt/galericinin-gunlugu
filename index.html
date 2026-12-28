@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galericinin Günlüğü 3D: gezilen oto galeri oyunu</title>
+<meta name="description" content="Kendi oto galerini içinde gezerek yönettiğin 3D oyun. Kaputu aç, yalanı yakala, arabayı yenile, kârınla müzayedeye gir.">
+<meta name="theme-color" content="#0b1226"><link rel="icon" href="resim/simge.png">
+<link rel="preload" href="yazi/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<meta property="og:title" content="Galericinin Günlüğü 3D"><meta property="og:description" content="Satıcı “hatasız” diyor. Sen kaputu aç. Gezilen 3D oto galeri oyunu."><meta property="og:image" content="https://erenahmettt.github.io/galericinin-gunlugu/resim/simge.png"><meta property="og:url" content="https://erenahmettt.github.io/galericinin-gunlugu/">
+<link rel="stylesheet" href="stil.css?v=8">
+</head>
+<body data-tema="koyu">
+<div class="kepenk" aria-hidden="true"><span>GALERİCİNİN GÜNLÜĞÜ 3D</span><b>%0</b></div>
+<canvas id="sahne" aria-hidden="true"></canvas>
+
+<header class="bas">
+  <a class="ad" href="#ust"><img src="resim/simge.png" alt="" width="36" height="36">Galericinin Günlüğü 3D</a>
+  <p class="kasa" aria-hidden="true">Kasan <b>₺800.000</b></p>
+  <nav><a href="destek.html">Destek</a><a href="gizlilik.html">Gizlilik</a></nav>
+</header>
+
+<main id="ust">
+<section id="giris" data-durak="giris" data-tema="koyu"><div class="ekran sol">
+  <div class="metin">
+    <h1>Satıcı “hatasız” diyor. Sen kaputu aç.</h1>
+    <p>Kendi oto galerini içinde gezerek yönettiğin 3D oyun. Araba bul, yalanı yakala, yenile, sat. iPhone ve iPad için yakında App Store’da.</p>
+    <a class="dugme" href="#ilan">İlk arabana bak</a>
+  </div>
+</div></section>
+
+<section id="ilan" data-durak="ilan" data-tema="acik"><div class="ekran sag">
+  <div class="metin">
+    <h2>Her ilana inanma</h2>
+    <article class="ilan">
+      <header>oto<i>pazar</i><span>Sahibinden</span></header>
+      <h3>SON BİR TANE (ZATEN BİR TANEYDİ)</h3>
+      <p>2022 Rhein Strom, 118.400 km, dizel, otomatik</p>
+      <p class="fiyat">₺690.000</p>
+      <p>“Doktordan değil ama doktor gibi baktım. Boyasız, değişensiz, hatasız. Bulamayan arasın, bulan da arasın.”</p>
+    </article>
+    <p>Komik ilanların arasında kelepir de var, tuzak da. Fiyatı neden düşük, onu sen bulacaksın.</p>
+  </div>
+</div></section>
+
+<section id="ekspertiz" data-durak="ekspertiz" data-tema="koyu" class="uzun"><div class="ekran sol">
+  <div class="metin">
+    <h2>Yalanı masaya vur</h2>
+    <p>Boya kalınlığını parça parça ölç. Satıcının söylediğiyle bulduğun tutmuyorsa raporu önüne koy, fiyatı düşür.</p>
+    <div class="rapor">
+      <h3>Ekspertiz raporu</h3>
+      <dl><div><dt>Satıcı ne dedi</dt><dd>Boyasız, değişensiz</dd></div><div><dt>Sen ne buldun</dt><dd>1 boyalı, 1 değişen</dd></div><div><dt>Yeni fiyat</dt><dd>₺540.000</dd></div></dl>
+      <span class="damga">YALAN</span>
+    </div>
+  </div>
+  <div class="etiketler" aria-hidden="true">
+    <span class="etiket" data-yer="0,.96,1.55"><b>Kaput: orijinal</b>110 mikron</span>
+    <span class="etiket boyali" data-yer="-.9,.6,.3"><b>Ön kapı: boyalı</b>240 mikron</span>
+    <span class="etiket degisen" data-yer="-.86,.72,-1.75"><b>Arka çamurluk: değişen</b>410 mikron</span>
+  </div>
+</div></section>
+
+<section id="motor" data-durak="motor" data-tema="koyu" class="uzun"><div class="ekran sag">
+  <div class="metin">
+    <h2>Kaputu aç, motoru dinle</h2>
+    <p>Marşa bas, ritme kulak ver. Şu anda ne duyuyorsun?</p>
+    <div class="panel">
+      <canvas id="dalga" role="img" aria-label="Motorun ses çizgisi: düzenli vuruşların arasında her dört vuruşta bir boşluk var"></canvas>
+      <div class="ikili"><button data-ses="saat">Saat gibi</button><button data-ses="tekliyor">Tekliyor</button><button data-ses="mars">Marşı zayıf</button><button data-ses="tikir">Tıkırdıyor</button></div>
+      <p class="tepki" aria-live="polite">Kırmızı çizgiler bir şey anlatıyor.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="boya" data-durak="boya" data-tema="koyu" class="uzun"><div class="ekran sol">
+  <div class="metin">
+    <h2>Yıka, boya, baştan yarat</h2>
+    <p>Çamuru suyla akıt, sonra müşterinin hayalindeki arabayı kur. Buyur, bu senin. Tutup çevirebilirsin.</p>
+    <div class="panel">
+      <h3>Renk</h3>
+      <div class="renkler">
+        <button data-renk="#a81d1a" aria-pressed="true" aria-label="Kırmızı" style="--r:#c8211d"></button><button data-renk="#0b4fae" aria-pressed="false" aria-label="Mavi" style="--r:#1463d3"></button><button data-renk="#0b5a3c" aria-pressed="false" aria-label="Yeşil" style="--r:#0e7650"></button><button data-renk="#e8e6df" aria-pressed="false" aria-label="Beyaz" style="--r:#f3f1ea"></button><button data-renk="#ef9a00" aria-pressed="false" aria-label="Amber" style="--r:#ffab1a"></button><button data-renk="#101114" data-mat="1" aria-pressed="false" aria-label="Mat siyah" style="--r:#24262c"></button>
+      </div>
+      <h3>Jant</h3>
+      <div class="ikili dort"><button data-jant="0" aria-pressed="false">Beş kollu</button><button data-jant="1" aria-pressed="false">Çok kollu</button><button data-jant="3" aria-pressed="false">Derin çanak</button><button data-jant="5" aria-pressed="false">Arazi</button></div>
+      <button class="tam" id="alcak" aria-pressed="false">Süspansiyonu alçalt</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="satis" data-durak="satis" data-tema="acik" class="uzun"><div class="ekran sag">
+  <div class="metin">
+    <h2>Sat, damgala, kârını gör</h2>
+    <div class="fis">
+      <h3>2022 Rhein Strom</h3><p>Nakitçi Bülent, 5. gün</p>
+      <dl><div><dt>Alış</dt><dd>₺510.000</dd></div><div><dt>Yıkama ve boya</dt><dd>₺45.000</dd></div><div><dt>Satış</dt><dd>₺720.000</dd></div><div class="kar"><dt>Kâr</dt><dd>₺165.000</dd></div></dl>
+      <span class="damga">SATILDI</span>
+    </div>
+    <p>Kusuru söylersen adın temiz kalır. Saklarsan müşteri bir gün kapıya geri gelebilir.</p>
+  </div>
+</div></section>
+
+<section id="muzayede" data-durak="muzayede" data-tema="koyu"><div class="ekran sol">
+  <div class="metin">
+    <h2>Kârınla müzayedeye gir</h2>
+    <p>Rakiplerin seni hatırlar, kızdırdığın sana kin tutar. Bakışından blöfü yakala, tokmak inmeden artır.</p>
+    <div class="panel">
+      <h3>1975 Verona 124 Efe</h3>
+      <p class="buyuk" id="mz-fiyat">₺312.000</p>
+      <p id="mz-onde">Galeri Şahin önde</p>
+      <p class="soz" id="mz-soz" aria-live="polite">“Buyurun, kim artırıyor?”</p>
+      <button class="tam yesil" id="teklif">Teklif ver</button>
+    </div>
+  </div>
+</div></section>
+
+<div class="alt">
+  <section class="kareler" aria-labelledby="kareler-b">
+    <h2 id="kareler-b">Oyundan kareler</h2>
+    <div class="serit" tabindex="0" role="region" aria-label="Oyundan ekran görüntüleri, yana kaydır">
+      <figure><img src="resim/1-galeri.jpg" alt="Oyuncu galerisinin önünde yürüyor" loading="lazy" width="656" height="1300"><figcaption>Galerin menü değil, gezilen bir yer</figcaption></figure>
+      <figure><img src="resim/2-yalan.jpg" alt="Masadaki ekspertiz raporunda Yalan damgası" loading="lazy" width="656" height="1300"><figcaption>Kanıtın varsa masaya vurursun</figcaption></figure>
+      <figure><img src="resim/3-motor.jpg" alt="Açık kaput ve motorun ses çizgisi" loading="lazy" width="656" height="1300"><figcaption>Arızayı motorun sesinden bulursun</figcaption></figure>
+      <figure><img src="resim/4-muzayede.jpg" alt="Müzayede salonu, rakipler ve sahnedeki sarı klasik" loading="lazy" width="656" height="1300"><figcaption>Salonda herkesin bir hesabı var</figcaption></figure>
+      <figure><img src="resim/5-restorasyon.jpg" alt="Kırmızı örtünün altındaki klasik arabanın büyük açılışı" loading="lazy" width="656" height="1300"><figcaption>Hurdadan çıkan klasiğin büyük günü</figcaption></figure>
+      <figure><img src="resim/6-modifiye.jpg" alt="Neon halkanın ortasında mavi spor araba" loading="lazy" width="656" height="1300"><figcaption>Jant, folyo, yükseklik, spoiler</figcaption></figure>
+      <figure><img src="resim/7-ilan.jpg" alt="Oyundaki ilan sitesi" loading="lazy" width="656" height="1300"><figcaption>İlan sitesi: güven ama kontrol et</figcaption></figure>
+      <figure><img src="resim/8-satis.jpg" alt="Satıldı damgalı satış fişi" loading="lazy" width="656" height="1300"><figcaption>Her satışın bir fişi var</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="plakalar" aria-label="Kısaca">
+    <p class="plaka belir">REKLAM YOK</p><p class="plaka belir">İNTERNETSİZ OYNA</p><p class="plaka belir">HESAP AÇMAK YOK</p><p class="plaka belir">DİKEY YA DA YATAY</p>
+  </section>
+
+  <section class="son">
+    <img src="resim/simge.png" alt="" width="120" height="120" loading="lazy">
+    <h2>Kepengi açmaya az kaldı</h2>
+    <p>Galericinin Günlüğü 3D, iPhone ve iPad için yakında App Store’da.</p>
+  </section>
+  <footer><nav><a href="destek.html">Destek</a><a href="gizlilik.html">Gizlilik</a><a href="privacy.html" lang="en">Privacy</a></nav><p>Oyundaki bütün markalar ve modeller kurgudur.</p></footer>
+</div>
+</main>
+<script defer src="site.js?v=8"></script>
+</body>
+</html>
