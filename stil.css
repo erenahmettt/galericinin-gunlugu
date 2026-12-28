@@ -13,7 +13,9 @@ button, .dugme { font: 800 20px/1 var(--bas); color: #fff; border: 0; border-rad
 #sahne { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; }
 
 /* Açılış kepengi */
-.kepenk { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 6px; color: #1b2030; background: repeating-linear-gradient(#d9dee6 0, #b9c0cb 14px, #8f97a5 30px, #5e6675 33px, #eef1f5 36px); border-bottom: 26px solid #3a4152; transition: transform 1.25s cubic-bezier(.7, 0, .25, 1); }
+html.yukleniyor { overflow: hidden; }
+/* absolute: Safari çubuk rengini sabit duran öğelerden alıyor, gri kepenk değil koyu zemin görsün */
+.kepenk { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 6px; color: #1b2030; background: repeating-linear-gradient(#d9dee6 0, #b9c0cb 14px, #8f97a5 30px, #5e6675 33px, #eef1f5 36px); border-bottom: 26px solid #3a4152; transition: transform 1.25s cubic-bezier(.7, 0, .25, 1); }
 .kepenk span { text-align: center; font: 800 clamp(58px, 13vw, 190px)/1 var(--bas); opacity: .82; } .kepenk b { font: 800 30px/1 var(--bas); background: var(--amber); padding: 8px 14px; border-radius: 8px; font-variant-numeric: tabular-nums; }
 .kepenk.acik { transform: translateY(-103%); }
 
@@ -33,6 +35,7 @@ main > section { overflow: clip; position: relative; height: 150vh; } main > sec
 #giris .ekran { align-items: flex-end; padding-bottom: 9vh; } #giris .ekran::before { opacity: var(--gor, 1); content: ""; position: absolute; inset: 0; background: radial-gradient(90% 95% at 0 88%, rgb(7 13 31 / .88), rgb(7 13 31 / .55) 45%, transparent 72%); } #giris .metin { width: min(43vw, 660px); } #giris .metin p { font-size: 20px; }
 section[data-tema=acik] { color: var(--murekkep); }
 #ekspertiz .damga { bottom: -46px; }
+#boya { touch-action: pan-y; }
 /* Fareyle tutup sürükleme, sağdaki durak düğmeleri, ilk ekrandaki ipucu */
 @media (hover: hover) and (pointer: fine) { main > section[data-durak], .serit { cursor: grab; } main :is(a, button) { cursor: pointer; } } .suruyor, .suruyor * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 .duraklar { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 9; display: grid; transition: opacity .3s, color .4s; } [data-tema=acik] .duraklar { color: var(--murekkep); } .altta .duraklar { opacity: 0; visibility: hidden; }
